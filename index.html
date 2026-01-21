@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>时间管理日程表</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>时间管理日程表</h1>
+    <nav class="nav">
+      <button class="nav-btn" data-target="overview">介绍</button>
+      <button class="nav-btn" data-target="fixed">固定日程</button>
+      <button class="nav-btn" data-target="goals">目标定制</button>
+      <button class="nav-btn" data-target="planner">周日程表</button>
+      <button class="nav-btn" data-target="export">导出周表</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="overview" class="page active">
+      <div class="card">
+        <h2>这个工具做什么？</h2>
+        <p>
+          为你把每天的固定安排、个人目标和一周的时间表整合在一起，
+          帮助你看清空闲时间、分配任务，并能导出周计划到 Excel。
+        </p>
+        <ul class="feature-list">
+          <li>快速录入睡眠、上班、通勤、三餐等固定日程</li>
+          <li>计算每日剩余空闲时间</li>
+          <li>为每日/每周/每月目标选择具体执行的星期和时长（以半小时为单位）</li>
+          <li>一键把固定日程和目标填入周一到周日的半小时日程表，可自由拖改</li>
+          <li>完成后的周计划可导出为 Excel（CSV）</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="fixed" class="page">
+      <div class="card">
+        <h2>固定日程</h2>
+        <form id="fixed-form" class="form-grid">
+          <label>睡觉开始时间
+            <input type="time" name="sleepStart" value="23:30" required>
+          </label>
+          <label>睡觉时长（小时）
+            <input type="number" name="sleepHours" min="0" max="24" step="0.5" value="9" required>
+          </label>
+          <label>上班开始时间（仅工作日）
+            <input type="time" name="workStart" value="09:00" required>
+          </label>
+          <label>上班时长（小时，工作日）
+            <input type="number" name="workHours" min="0" max="16" step="0.5" value="8" required>
+          </label>
+          <label>通勤总时长（小时，工作日）
+            <input type="number" name="commuteHours" min="0" max="6" step="0.5" value="1" required>
+          </label>
+          <label>早餐时长（小时）
+            <input type="number" name="breakfastHours" min="0" max="3" step="0.5" value="0.5" required>
+          </label>
+          <label>午餐时长（小时）
+            <input type="number" name="lunchHours" min="0" max="3" step="0.5" value="1" required>
+          </label>
+          <label>晚餐时长（小时）
+            <input type="number" name="dinnerHours" min="0" max="3" step="0.5" value="1" required>
+          </label>
+        </form>
+        <div class="actions">
+          <button id="save-fixed" class="primary">保存固定日程并计算空闲时间</button>
+        </div>
+        <p id="free-time" class="info"></p>
+      </div>
+    </section>
+
+    <section id="goals" class="page">
+      <div class="card">
+        <h2>目标定制</h2>
+        <form id="goal-form" class="form-grid">
+          <label>目标名称
+            <input type="text" name="title" placeholder="例如：阅读/健身/写作" required>
+          </label>
+          <label>目标类型
+            <select name="type">
+              <option value="daily">每日目标</option>
+              <option value="weekly">每周目标</option>
+              <option value="monthly">每月目标</option>
+            </select>
+          </label>
+          <label>单次时长（小时，半小时为单位）
+            <input type="number" name="duration" min="0.5" step="0.5" value="1" required>
+          </label>
+          <fieldset class="days-field">
+            <legend>执行星期</legend>
+            <div class="days">
+              <label><input type="checkbox" name="days" value="1" checked>周一</label>
+              <label><input type="checkbox" name="days" value="2" checked>周二</label>
+              <label><input type="checkbox" name="days" value="3" checked>周三</label>
+              <label><input type="checkbox" name="days" value="4" checked>周四</label>
+              <label><input type="checkbox" name="days" value="5" checked>周五</label>
+              <label><input type="checkbox" name="days" value="6">周六</label>
+              <label><input type="checkbox" name="days" value="0">周日</label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="actions">
+          <button id="add-goal" class="primary">添加目标</button>
+        </div>
+        <div id="goal-list" class="list"></div>
+      </div>
+    </section>
+
+    <section id="planner" class="page">
+      <div class="card">
+        <h2>一周日程表（半小时刻度）</h2>
+        <div class="actions">
+          <button id="auto-fill" class="primary">自动生成：固定日程 + 目标</button>
+          <button id="clear-planner" class="ghost">清空日程表</button>
+        </div>
+        <div class="table-wrapper">
+          <table id="schedule-table"></table>
+        </div>
+        <p class="info">提示：点击任意单元格可直接编辑内容。</p>
+      </div>
+    </section>
+
+    <section id="export" class="page">
+      <div class="card">
+        <h2>导出周日程表</h2>
+        <p>将当前周表导出为 CSV，Excel 可直接打开。</p>
+        <div class="actions">
+          <button id="export-csv" class="primary">导出 CSV</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
